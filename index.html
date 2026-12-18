@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#71352b">
+    <title>Padaria Doce Sabor | Loja virtual</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <!-- Cabeçalho da loja e acesso rápido ao carrinho. -->
+    <header class="topo">
+        <a class="marca" href="#" aria-label="Padaria Doce Sabor - início">
+            <span class="marca-icone" aria-hidden="true">DS</span>
+            <span><strong>Doce Sabor</strong><small>Padaria artesanal</small></span>
+        </a>
+        <p>Feito com carinho, fresquinho para você.</p>
+        <a class="atalho-carrinho" href="#carrinho">Carrinho <span id="resumoItens">0</span></a>
+    </header>
+
+    <main class="container">
+        <section class="boas-vindas" aria-labelledby="titulo-principal">
+            <p class="sobretitulo">PADARIA ARTESANAL</p>
+            <h1 id="titulo-principal">Um carinho em cada pedaço.</h1>
+            <p>Escolha seus favoritos e leve o cheirinho de pão quentinho para casa.</p>
+        </section>
+
+        <!-- Catálogo, filtros, produto em destaque e controles de compra. -->
+        <section class="painel loja" aria-labelledby="titulo-loja">
+            <div class="cabecalho-secao">
+                <div>
+                    <p class="sobretitulo">NOSSO CARDÁPIO</p>
+                    <h2 id="titulo-loja">Escolha uma delícia</h2>
+                </div>
+                <div class="filtros">
+                    <label class="sr-only" for="campoBusca">Buscar produtos</label>
+                    <input type="search" id="campoBusca" placeholder="Buscar produto..." autocomplete="off">
+                    <label class="sr-only" for="filtroCategoria">Filtrar por categoria</label>
+                    <select id="filtroCategoria">
+                        <option value="todos">Todas as categorias</option>
+                        <option value="paes">Pães</option>
+                        <option value="doces">Doces</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="conteudo-loja">
+                <div id="listaProdutos" class="lista-produtos" aria-label="Produtos disponíveis"></div>
+                <article class="produto-destaque" id="areaProdutoExemplo" aria-live="polite">
+                    <div class="imagem-produto">
+                        <img id="imgProdutoPrincipal" src="images/produto_frente.jpg"
+                             data-alt-src="images/produto_verso.jpg" alt="Pão artesanal">
+                    </div>
+                    <div class="produto-info">
+                        <span class="etiqueta" id="categoriaDestaque">Pão artesanal</span>
+                        <h3 id="nomeProdutoPrincipal">Pão da casa</h3>
+                        <p id="descricaoProduto" class="descricao">
+                            Preparado diariamente com ingredientes selecionados e muito carinho.
+                        </p>
+                        <p class="preco" id="precoProdutoPrincipal">R$ 12,90</p>
+                        <button id="btnVerDetalhes" class="botao botao-contorno" type="button"
+                                aria-expanded="false" aria-controls="detalhesProduto">
+                            Ver detalhes
+                        </button>
+                        <div id="detalhesProduto" class="detalhes" hidden>
+                            Produto artesanal, assado no dia. Consulte a disponibilidade na loja.
+                        </div>
+                        <div class="compra">
+                            <div class="quantidade-controle" aria-label="Quantidade">
+                                <button id="btnDiminuir" type="button" aria-label="Diminuir quantidade">−</button>
+                                <output id="quantidadeProduto" aria-live="polite">1</output>
+                                <button id="btnAumentar" type="button" aria-label="Aumentar quantidade">+</button>
+                            </div>
+                            <button id="btnAdicionar" class="botao" type="button">Adicionar ao carrinho</button>
+                        </div>
+                        <p class="dica-atalho">Atalho: pressione <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para adicionar ao carrinho.</p>
+                        <p id="mensagemConfirmacao" class="mensagem" role="status" aria-live="polite"></p>
+                    </div>
+                    <div class="navegacao-galeria">
+                        <button id="btnAnterior" class="botao botao-contorno" type="button">← Anterior</button>
+                        <span id="posicaoGaleria" aria-live="polite">1 de 3</span>
+                        <button id="btnProximo" class="botao botao-contorno" type="button">Próximo →</button>
+                        <span class="dica-teclado">Use as setas do teclado para navegar</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Resumo dos itens selecionados e subtotal do pedido. -->
+        <section class="painel painel-carrinho" id="carrinho" aria-labelledby="titulo-carrinho">
+            <div>
+                <p class="sobretitulo">SEU PEDIDO</p>
+                <h2 id="titulo-carrinho">Carrinho</h2>
+                <p><span id="totalItens">0</span> <span id="textoItens">itens</span></p>
+                <ul id="itensCarrinho" class="itens-carrinho" aria-live="polite">
+                    <li>Seu carrinho está vazio.</li>
+                </ul>
+            </div>
+            <div class="total-carrinho">
+                <span>Subtotal</span>
+                <strong id="subtotal">R$ 0,00</strong>
+                <button id="btnLimparCarrinho" class="botao botao-contorno" type="button">Limpar carrinho</button>
+            </div>
+        </section>
+        <p id="mensagemCarrinho" class="mensagem" role="status" aria-live="polite"></p>
+
+        <!-- Formulários demonstrativos de cadastro e finalização do pedido. -->
+        <section class="painel duas-colunas">
+            <div>
+                <p class="sobretitulo">CRIE SUA CONTA</p>
+                <h2>Cadastro rápido</h2>
+                <form id="formCadastro" novalidate>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="voce@exemplo.com"
+                           autocomplete="email" aria-describedby="erroEmail">
+                    <small id="erroEmail" class="mensagem-erro" aria-live="polite"></small>
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="Pelo menos 8 caracteres"
+                           autocomplete="new-password" aria-describedby="forcaSenha">
+                    <small id="forcaSenha" class="forca-senha" aria-live="polite"></small>
+                    <button class="botao" type="submit">Cadastrar</button>
+                    <p id="resultadoCadastro" class="mensagem" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+            <div>
+                <p class="sobretitulo">FINALIZE SEU PEDIDO</p>
+                <h2>Checkout</h2>
+                <form id="formCheckout" novalidate>
+                    <label for="nomeCliente">Nome completo</label>
+                    <input type="text" id="nomeCliente" name="nome" placeholder="Seu nome"
+                           autocomplete="name" required>
+                    <label for="emailCheckout">Email</label>
+                    <input type="email" id="emailCheckout" name="email" placeholder="voce@exemplo.com"
+                           autocomplete="email" required>
+                    <label for="formaPagamento">Forma de pagamento</label>
+                    <select id="formaPagamento" name="pagamento" required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="pix">Pix</option>
+                        <option value="cartao">Cartão na retirada</option>
+                    </select>
+                    <button class="botao" type="submit">Finalizar pedido</button>
+                    <p id="resultadoCheckout" class="mensagem" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Canal de contato com limite e contador de caracteres. -->
+        <section class="painel mensagem-cliente" aria-labelledby="titulo-mensagem">
+            <div>
+                <p class="sobretitulo">FALE COM A GENTE</p>
+                <h2 id="titulo-mensagem">Deixe sua mensagem</h2>
+            </div>
+            <form id="formMensagem" novalidate>
+                <label class="sr-only" for="campoMensagem">Mensagem (limite de 200 caracteres)</label>
+                <textarea id="campoMensagem" rows="3" maxlength="200"
+                          placeholder="Escreva sua mensagem (até 200 caracteres)..."></textarea>
+                <p class="contador">Caracteres restantes: <strong id="contadorCaracteres">200</strong></p>
+                <button class="botao" type="submit">Enviar</button>
+                <p id="resultadoMensagem" class="mensagem" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer><p>Padaria Doce Sabor <span aria-hidden="true">·</span> 2026 <span aria-hidden="true">·</span> Feito com carinho todos os dias.</p></footer>
+</body>
+</html>
